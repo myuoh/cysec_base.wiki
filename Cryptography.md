@@ -88,7 +88,4 @@ The server must not know your password. It stores a one-way function of it (hash
 **Not any hash function will do. Why?**
 
 General-purpose hashes are fast, so an attacker can try billions of guesses per second. Password hashes are deliberately slow.
--
--
--
--
+..........

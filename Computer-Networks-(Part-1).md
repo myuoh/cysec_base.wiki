@@ -1,6 +1,6 @@
-# Computer Networks (Part 1) — Lecture Notes
+# Computer Networks (Part 1)
 
-## 1. Structure and Components
+## Structure and Components
 
 **Network Equipment:**
 - **LAN switch** — frames to the addressed port
@@ -9,14 +9,14 @@
 
 ---
 
-## 2. Layered Architecture
+## Layered Architecture
 
 **How is Data Delivered? — Packet Switching**
 - Packets may take any path; the receiver reassembles them
 
 ---
 
-## 3. Problems and Their Solutions
+## Problems and Their Solutions
 
 ### Identity & Addressing
 How do we identify a device among billions?
@@ -48,7 +48,7 @@ Which application gets the data once it arrives?
 
 ---
 
-## 4. Physical + (Data) Link Layer
+## Physical + (Data) Link Layer
 
 ### Physical Layer
 **Functions:** transmitting/receiving bits over a physical medium; synchronization between sender/receiver clocks; encoding & signaling (+5V vs 0V, light pulses, RF waves)

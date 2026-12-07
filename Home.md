@@ -1,1 +1,6 @@
+# CySec Knowledge Base :: Group 8
 Welcome to the cysec_base wiki!
+
+## Editors
+Jóhann Bjarni Þrastarson (johannt22)
+

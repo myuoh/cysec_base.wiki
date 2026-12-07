@@ -5,3 +5,4 @@
 - [[OSINT OPSEC]]
 - [[Cryptography]]
 - [[Principles of Defense]]
+- [[AI Security]]

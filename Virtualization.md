@@ -1,4 +1,5 @@
-## Virtualization
+# Virtualization
+Topics covered in Lecture 2
 
 Virtualization is a way of making one physical resource act like several separate ones, or several resources act like one, by putting a layer of software between the hardware and whatever uses it. The most common form is running multiple "virtual machines" (VMs) on one physical computer
 

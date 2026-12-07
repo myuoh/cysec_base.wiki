@@ -1,4 +1,4 @@
-# AI Security — Lecture Notes
+# AI Security
 
 ## 1. Probabilistic Software
 

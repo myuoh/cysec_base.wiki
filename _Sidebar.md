@@ -3,6 +3,7 @@
 - [[Patch Management]]
 - [[Virtualization]]
 - [[OSINT OPSEC]]
+- [[Computer Networks (Part 1)]]
 - [[Cryptography]]
 - [[Principles of Defense]]
 - [[AI Security]]

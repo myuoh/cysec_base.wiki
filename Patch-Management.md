@@ -1,3 +1,6 @@
+# Patch Management
+Topics covered in Lecture 1
+
 ### Attack Surface
 
 The total sum of all potential entry points and exposed assets where an attack vector could be used.

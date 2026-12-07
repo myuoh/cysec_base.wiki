@@ -178,7 +178,7 @@ writes the file and passes the stream on, so a long run can be watched and saved
 - Structure: `for ... do ... done`
 - Variable accessed via `$var`
 
-> [!TIP] Example
+> [!NOTE]
 > ```sh
 > for f in *.txt; do
 >     mv "$f" "$f.bak"

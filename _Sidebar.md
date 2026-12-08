@@ -5,5 +5,6 @@
 - [[Computer Networks (Part 1)]]
 - [[Computer Networks (Part 2)]]
 - [[Cryptography]]
+- [[Web Security]]
 - [[Principles of Defense]]
 - [[AI Security]]

@@ -3,6 +3,7 @@
 - [[Virtualization]]
 - [[OSINT OPSEC]]
 - [[Computer Networks (Part 1)]]
+- [[Computer Networks (Part 2)]]
 - [[Cryptography]]
 - [[Principles of Defense]]
 - [[AI Security]]

@@ -1,5 +1,4 @@
 - [[Home]]
-- [[Introduction]]
 - [[Patch Management]]
 - [[Virtualization]]
 - [[OSINT OPSEC]]

@@ -2,5 +2,5 @@
 Welcome to the cysec_base wiki!
 
 ## Editors
-Jóhann Bjarni Þrastarson (johannt22)
+Jóhann Bjarni Þrastarson (johannt22) \
 Emil Ólafsson (emilo23)

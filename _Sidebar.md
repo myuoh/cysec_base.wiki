@@ -1,6 +1,7 @@
 - [[Home]]
 - [[Patch Management]]
 - [[Virtualization]]
+- [[Command Line]]
 - [[OSINT OPSEC]]
 - [[Computer Networks (Part 1)]]
 - [[Computer Networks (Part 2)]]

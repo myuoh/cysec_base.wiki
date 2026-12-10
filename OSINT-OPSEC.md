@@ -111,3 +111,20 @@ The process of protecting individual pieces of data that could be grouped togeth
 - **Avoid cross-contamination:** never log into a personal account (Gmail, Facebook) inside your investigation VM
 - **Physical separation:** do not conduct investigations on personal devices
 - **Copy/paste discipline:** ensure you don't accidentally paste a personal URL or password into a research window
+
+## Further Studies (Q&A)
+**Q: DuckDuckGo claims it keeps no search history, the lecture calls this a "vendor promise, not a property you can verify." Could you actually verify a no-logging claim?**
+
+A: No, you mostly can not directly verify. Independent signals help: third-party security audits, a canary statement that would have to disappear if a gag order arrived, and the provider's own history of responding to law enforcement data requests. Without those, it stays a trust assumption rather than a technical guarantee.
+
+**Q: Certificate Transparency (crt.sh) finds subdomains because every publicly trusted CA must log its certificates issued. How could an organization avoid showing up in CT logs this way?**
+
+A: Use a private/internal CA for internal hostnames instead of a publicly trusted one, internal PKI isn't required to log anywhere public. The tradeoff is that internal certs then show security warnings on any browser that does not trust that private CA, so it only works for internal only traffic.
+
+**Q: Where does OSINT legally end and surveillance/stalking begin?** 
+
+A: OSINT roughly stays legal when every bit of information was publicly accessible and voluntarily published, and if you don't bypass any access control to get it. It becomes stalking/harassment once the aggregation specifically targets a private individual with intent to track, intimidate, or contact them. The line is about intent and target, not the technique.
+
+**Q: The lecture calls sock puppets "professional practice and a terms-of-service violation everywhere." Why is that acceptable if it breaks every platform's rules?**
+
+A: Because Terms of Service violation is a civil matter between you and the platform, not a criminal one. Professional investigators accept the risk of account termination as it is not a legal risk to them.

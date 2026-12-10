@@ -107,3 +107,11 @@ To look up: **BlueBorne, BleedingTooth, BIAS, KNOB**
 **Q: Choose two or three of the Bluetooth attacks named on the slide and explain which design decision makes each one possible.**
 
 A: KNOB (2019) forces devices to negotiate an encryption key with as little as 1 byte of entropy, then brute forces it, this is a Fail-Safe Defaults failure: the protocol allows negotiating down to a weak key as an accepted default instead of refusing. BIAS (2020) lets an attacker impersonate a device that was already paired, without redoing full authentication, this is a Complete Mediation failure: the old pairing decision is treated as still valid, so it is never re-checked. BlueBorne (2017) chained bugs across multiple Bluetooth  stack implementations and profiles into remote code execution without pairing at all, this is an Economy of Mechanism failure, more stacks and profiles means more code paths, means more bugs to exploit.
+
+**Q: What is the best protection against Bluetooth attacks?**
+
+A: Keep the stack patched, these are implementation bugs, so updates fix them directly. Turn Bluetootn off when not in use (reduces exposure window). Use authenticated pairing (numeric comparison/passkey) instead of "Just Works" mode where the device supports it. Remove old/unused pairings so a stale trust decision can't be exploited later (directly addresses the Complete Mediation issue).
+
+**Q: How do you prevent or defend against Rogue Access Point attacks? Distinguish individuals vs. organizations.**
+
+A: Individuals: disable auto join on open/known networks, use a VPN on any public WiFi, and rely on HTTPS everywhere so content stays unreadable even if traffic is intercepted. Organizations: Deploy WIDS/WIPS (wireless intrusion detection) to detect unauthorized APs broadcasting trusted SSIDs, require WPA2/3-Enterprise (802.1X) rather than open or shared password WiFi, and run periodic physical site surveys to catch rogue hardware.

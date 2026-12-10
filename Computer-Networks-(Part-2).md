@@ -274,7 +274,6 @@ PowerShell equivalents of the `ip` commands: `Get-NetIPAddress`, `Get-NetRoute`,
 - `nmap -sV 10.137.0.5` — which common ports are open on one host, and what runs on them
 - `nmap -sV -p- 10.137.0.5` — every port and what is listening on each
 
-> **Unauthorized scanning can be a criminal offence.** The lab's range is yours for the afternoon. Anywhere else, ask first and get the answer in writing.
 
 ---
 
@@ -283,3 +282,16 @@ PowerShell equivalents of the `ip` commands: `Get-NetIPAddress`, `Get-NetRoute`,
 The old protocols are all plain text on the Internet. Data can be intercepted, modified and redirected, and you can't be sure who is on the other end of the IP address.
 
 ---
+
+## Further Studies (Q&A)
+**Q: Trusting the inside — UPnP asks the NAT router for a forward and the mapping stays. Why does that make NAT not a firewall? What breaks when you switch UPnP off?**
+
+A: NAT only blocks inbound traffic as a side effect of needing a table entry, it is not a policy decision. UPnP lets any app inside ask the router to create that entry itself, no authentication needed, so the protection disappears the moment something asks for a hole. Turning UPnP off breaks things needing automatic inbound connections: P2P, some VoIP/game consoles, some IoT devices. You would need manual port forwarding instead.
+
+**Q: Inspecting HTTPS — how can a corporate firewall read encrypted traffic, and how could that weaken security?**
+
+A: The company installs its own root CA on every device, then the firewall terminates the real TLS connection and opens a new one to the site itself, structurally the same as a MITM attack, just authorized. The risk: it's one single high-value target, if that proxy or CA key is ever compromised, every employee's "encrypted" traffic is exposed at once.
+
+**Q: Poisoned DNS names — can the attacker read the session? What protects you? Why isn't DNSSEC used everywhere?**
+
+A: Not if HTTPS works correctly, the attacker doesn't hold the real certificate, so the browser blocks the connection with a hard warning instead of quietly continuing. Certificate validation is the actual protection, not DNS. DNSSEC fixes it at the DNS layer directly but isn't universal because it needs correct key management at every zone, and a misconfigured zone becomes unreachable rather than just insecure, while TLS already covers most of the risk anyway.

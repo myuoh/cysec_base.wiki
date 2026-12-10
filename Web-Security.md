@@ -238,3 +238,17 @@ They find what is known and reachable. They do **not** find a missing ownership 
 - **OWASP ZAP:** the open-source alternative, with automated scanning
 
 ---
+
+## Further Studies (Q&A)
+
+**Q: What is CSRF? How does it differ from XSS, how is it mitigated, and where does it appear in the OWASP Top 10?**
+
+A: CSRF tricks a logged-in user's browser into sending an unwanted authenticated request to a site, riding on cookies sent automatically. Unlike XSS, no attacker code runs in the victim's browser, it just forges a request using the victim's existing session. Mitigated with CSRF tokens, checking Origin/Referer, and SameSite cookies. It's no longer its own OWASP category, folded into A01 Broken Access Control since 2021.
+
+**Q: What is SSRF? Risks, mitigations, and OWASP Top 10 location?**
+
+A: SSRF tricks the server itself into making a request to a location the attacker chooses, often an internal-only system the server can reach but the attacker can't. Risk: reading internal services, cloud metadata endpoints (stealing instance credentials), bypassing firewalls. Mitigated with an allowlist of destinations, blocking private IP ranges, disabling unused URL schemes. It's its own category: A10:2021 Server-Side Request Forgery.
+
+**Q: Insecure Deserialization (A08) — how can a modified serialized object (e.g. in a cookie) lead to RCE?**
+
+A: Deserializing rebuilds an object from bytes the attacker fully controls. If the app deserializes untrusted data, a crafted payload can trigger special methods (constructors, __wakeup in PHP, readObject in Java) during rebuild, or chain existing code in the app's dependencies ("gadgets") into executing a system command, so controlling the serialized bytes becomes close to controlling code execution.

@@ -253,7 +253,11 @@ General-purpose hashes are fast, so an attacker can try billions of guesses per 
 - Use an AEAD mode; never raw encryption
 
 ## 9. Further research
-- The eMudhra keys were valid for about eighteen months before anyone noticed. What check would have caught a one-byte private key at issuance, and why does no authority appear to run it?
-- Why is a password manager's master password not subject to the work-factor argument in the same way?
-- Post-quantum key exchange: which rows of the table above are actually threatened, and which are not?
-- What stops an attacker who records today's traffic from reading it after stealing the server's key next year?
+**Q: The eMudhra keys were valid for about eighteen months before anyone noticed. What check would have caught a one-byte private key at issuance, and why does no authority appear to run it?**
+A: A key-strength check. Test if the private key falls within a certain range, or test against known weak key blocklists. CA audits (WebTrust, ETSI) check policy and procedure compliance, not the actual randomness of generated key. A weak key  still signs and verifies correctly, so normal certificate validation does not catch it.
+**Q: Why is a password manager's master password not subject to the work-factor argument in the same way?**
+A: It is still subject to is. A server can rate limit login attempts, a stolen vault file cant be rate limited, the attacker can just guess unlimited times offline. So the work factor is the only defence in this case, not one layer among several.
+**Q: Post-quantum key exchange: which rows of the table above are actually threatened, and which are not?**
+A: Key agreement and asymmetric encryption/signatures (RSA, Diffie-Hellman, ECDSA) are broken by quantum computers. Hashing and symmetric encryption are only weakened, not broken, bigger key/output sizes fix it.
+**Q: What stops an attacker who records today's traffic from reading it after stealing the server's key next year?**
+A: Forward secrecy. Each session uses a temporary key that's thrown away afterward, so stealing the server's long term key later does not help decrypt old sessions.

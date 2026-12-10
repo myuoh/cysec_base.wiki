@@ -7,6 +7,6 @@
 - [[Computer Networks (Part 1)]]
 - [[Computer Networks (Part 2)]]
 - [[Web Security]]
-- [[Principles of Defense]]
 - [[AI Security]]
+- [[Principles of Defense]]
 - [[Phishing and AI]]

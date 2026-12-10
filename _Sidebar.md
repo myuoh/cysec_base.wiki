@@ -3,7 +3,7 @@
 - [[Virtualization]]
 - [[Command Line]]
 - [[Cryptography]]
--- [[Further Research (Q&A)]]
+ - [[Further Research (Q&A)]]
 - [[OSINT OPSEC]]
 - [[Computer Networks (Part 1)]]
 - [[Computer Networks (Part 2)]]

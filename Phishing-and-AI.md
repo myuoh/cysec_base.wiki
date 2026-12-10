@@ -1,4 +1,4 @@
-# ML based detection
+# 1. ML based detection
 Machine learning can be used to train a model to predict with good accuracy whether a website is phishing or benign.
 
 Some elements that can mark a phishing webpage are e.g.

@@ -8,11 +8,11 @@ The science of securing information through mathematical techniques. Five tools 
 - **MACs** (proving authenticity to someone who shares your key)
 - **Digital signatures** (proving authenticity to anyone)
 
-## What is a private key?
+### What is a private key?
 
 A large random number. Nothing else.
-# 1. What is each primitive for?
-## Hash
+## 1. What is each primitive for?
+### Hash
 
 - One-way function, fixed size, deterministic
 - Provides: integrity
@@ -21,32 +21,32 @@ A large random number. Nothing else.
 **When is a hash cryptographic?**
 - Preimage resistant, second-preimage resistant, collision resistant, avalanche effect
 
-## Symmetric encryption
+### Symmetric encryption
 
 - One shared key for encryption and decryption, fast
 - Provides: confidentiality
 - Does not provide: integrity (on its own)
 
-## Asymmetric encryption
+### Asymmetric encryption
 
 - A key pair: public and private
 - Provides: confidentiality to the key holder, with no shared secret
 - Costs: slow, small inputs only
 
-## MAC (Message Authentication Code)
+### MAC (Message Authentication Code)
 
 - A hash with a key: HMAC (Hash-based MAC)
 - Provides: integrity and authentication
 - But not: non-repudiation, replay protection
 - Needs: a pre-shared secret
 
-## Signature
+### Signature
 
 - Hash the message, "encrypt" with the private key
 - Provides: integrity, authenticity, non-repudiation
 - Verifier needs: only the public key
 
-## Which tool for which job?
+### Which tool for which job?
 
 | You want to... | Use |
 |----------------|-----|
@@ -57,7 +57,7 @@ A large random number. Nothing else.
 | Prove a message is genuine to anyone, with no shared secret | Signature |
 | Agree a key with a stranger | Key agreement |
 
-# 2. When is a hash "broken"?
+## 2. When is a hash "broken"?
 
 - **Preimage:** given a hash, find an input
 - **Second preimage:** given an input, find another with the same hash
@@ -81,7 +81,7 @@ They break independently:
 
 Demonstrated, not theorised. Certificates and signing moved off SHA-1.
 
-# 3. Storing a password
+## 3. Storing a password
 
 The server must not know your password. It stores a one-way function of it (hash) and compares.
 
@@ -134,7 +134,7 @@ General-purpose hashes are fast, so an attacker can try billions of guesses per 
 - A common SSID has precomputed tables. A unique one does not
 - So `NETGEAR` is a worse network name than `hildur-og-jon-2024`
 
-# 4. Where do the numbers come from?
+## 4. Where do the numbers come from?
 - Every secret so far was "a random value": salt, shared key, public key, private key, nonce…
 - Will any random value do? What does "random" mean?
 
@@ -173,7 +173,7 @@ General-purpose hashes are fast, so an attacker can try billions of guesses per 
 - Why nobody noticed: a weak key is a valid key. It signs correctly, it verifies correctly, no test fails
 - Every other defence assumes the number was unguessable
 
-# 5. Two kinds of encryption
+## 5. Two kinds of encryption
 - Symmetric: fast. Needs a shared key first
 - Asymmetric: no shared secret needed. Slow, small inputs
 - Use the slow one to agree on a shared key. Use the fast one for the data
@@ -193,7 +193,7 @@ General-purpose hashes are fast, so an attacker can try billions of guesses per 
 - Key agreement alone gives you an encrypted channel to somebody — nothing so far says it is who you think
 - Man-in-the-Middle Attack (MitM): Eve runs separate key agreements with Alice and Bob, decrypting and re-encrypting between them, each side thinking they have a secure connection to the other
 
-# 6. Certificates and trust
+## 6. Certificates and trust
 - What a certificate actually says: "This public key belongs to this name — according to this issuer"
 - It is a signed statement. The signature is the only thing doing work
 - Standard format: X.509
@@ -216,7 +216,7 @@ General-purpose hashes are fast, so an attacker can try billions of guesses per 
 - Browsers refuse certificates that are not in one
 - In the eMudhra case: no fraudulent certificate was ever found in the logs
 
-# 7. Keys have a lifecycle
+## 7. Keys have a lifecycle
 - You have already done this: Tuesday, Lab 2 — `ssh-keygen -t ed25519`
 - Two files. One you may copy anywhere. One you may never copy
 - `id_ed25519.pub` — hand it out freely
@@ -232,7 +232,7 @@ General-purpose hashes are fast, so an attacker can try billions of guesses per 
 - How do you replace it — and everything trusting it?
 - How long until every copy is gone?
 
-# 8. Summary
+## 8. Summary
 | You want to… | Use |
 |---|---|
 | Detect accidental corruption | Hash |
@@ -252,7 +252,7 @@ General-purpose hashes are fast, so an attacker can try billions of guesses per 
 - Salt passwords, and raise the cost over time
 - Use an AEAD mode; never raw encryption
 
-## Further research
+## 9. Further research
 - The eMudhra keys were valid for about eighteen months before anyone noticed. What check would have caught a one-byte private key at issuance, and why does no authority appear to run it?
 - Why is a password manager's master password not subject to the work-factor argument in the same way?
 - Post-quantum key exchange: which rows of the table above are actually threatened, and which are not?

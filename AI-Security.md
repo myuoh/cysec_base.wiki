@@ -184,3 +184,13 @@ Bias is not only ethical: a model with blind spots fails.
 - Severe risks for society due to reliance on GenAI (not just security)
 
 ---
+
+## Further Studies (Q&A)
+
+**Q: Analyze the 2024 Hong Kong Deepfake Scam — what happened, and how can cases like it be prevented?**
+
+A: A Hong Kong finance worker got a phishing email posing as the UK CFO, then joined a video call where every other person was a deepfake built from public footage. Convinced it was real, he transferred $25.6M across 15 payments before discovering the fraud a week later. Prevention: verify payment requests out-of-band (a callback, not the same channel), and require dual-approval for large transfers regardless of who appears to ask.
+
+**Q: What security risks come from easy-to-create deepfakes, for individuals, organizations, and society?**
+
+A: Individuals: identity theft, cloned-voice scam calls. Organizations: CEO/CFO fraud, fake interviews. Society: erosion of trust in video/audio evidence itself (the "liar's dividend"), and disinformation at scale.

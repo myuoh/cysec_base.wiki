@@ -1,17 +1,17 @@
-# Economics of Defense
+## Economics of Defense
 
-## The Asymmetry of Cyber Warfare
+### The Asymmetry of Cyber Warfare
 
 - Defenders must be right 100% of the time.
 - Attackers must be right once.
 
-## The CIA Triad
+### The CIA Triad
 
 - **Confidentiality:** Only authorized access.
 - **Integrity:** Data is trustworthy and unaltered.
 - **Availability:** Systems work when needed.
 
-## Security vs. Usability Trade-off
+### Security vs. Usability Trade-off
 
 The most secure computer is unplugged, buried in concrete, and guarded by sharks.
 
@@ -19,7 +19,7 @@ The most secure computer is unplugged, buried in concrete, and guarded by sharks
 
 **Principle:** Security measures must be *psychologically acceptable*. If security is too hard, users will bypass it.
 
-## Understanding Risk
+### Understanding Risk
 
 We do not eliminate risk; we manage it.
 
@@ -43,9 +43,9 @@ Mitigation is not the only option when facing a risk:
 
 ---
 
-# Design Principles and Defense in Depth
+## Design Principles and Defense in Depth
 
-## Core Design Principles
+### Core Design Principles
 
 - **Least Privilege:** Every program and user should operate using the least amount of privilege necessary to complete the job. Ex. Don't run your web server as root.
 - **Fail-Safe Defaults:** Access decisions should be based on permission rather than exclusion. Default to "Deny". Ex. Firewalls should block all traffic by default.
@@ -53,7 +53,7 @@ Mitigation is not the only option when facing a risk:
 - **Complete Mediation:** Every access must be checked against the access control database (even in the internal network). No caching permissions blindly.
 - **Open Design:** Security should not depend on the secrecy of the implementation. Avoid security by obscurity.
 
-## The Layered Approach (The Onion)
+### The Layered Approach (The Onion)
 
 No single control is infallible. If one layer fails, the next must catch the threat. For example:
 
@@ -68,7 +68,7 @@ No single control is infallible. If one layer fails, the next must catch the thr
   - Technology: patch management, risk assessment
   - Operations: principle of least privilege
 
-## Controls by Function
+### Controls by Function
 
 Sorts controls by what they do:
 
@@ -76,7 +76,7 @@ Sorts controls by what they do:
 - **Detective:** notice it happening (an IDS, a log someone reads).
 - **Corrective:** recover afterwards (a backup, a restore you have tested).
 
-## Storing Passwords
+### Storing Passwords
 
 The question: if the database leaks tonight, what does it cost you?
 
@@ -85,7 +85,7 @@ The question: if the database leaks tonight, what does it cost you?
 - Salt per user, with a cost factor you can raise.
 - Rehash on next login when you raise the cost factor.
 
-## Patching Is a Process
+### Patching Is a Process
 
 - **Someone owns it.** Every system has a named owner and a schedule; a machine nobody owns does not get patched.
 - **Inventory first:** you cannot patch what you have not listed.
@@ -95,9 +95,9 @@ The question: if the database leaks tonight, what does it cost you?
 
 ---
 
-# Standards, Frameworks, Checklists
+## Standards, Frameworks, Checklists
 
-## Checklists
+### Checklists
 
 - Checklists fossilize procedures
   - Set expected procedure and outcome
@@ -108,7 +108,7 @@ The question: if the database leaks tonight, what does it cost you?
   - Critical when dealing with "real-time" situations
   - When an incident starts, you need to react quickly
 
-## Key Frameworks & Standards
+### Key Frameworks & Standards
 
 Don't reinvent the wheel. Use established blueprints.
 
@@ -122,7 +122,7 @@ Don't reinvent the wheel. Use established blueprints.
 - **CIS Controls:** Prioritized set of actions (e.g., inventory, data protection, log management).
 - **OWASP:** The standard for web application security (e.g., OWASP Top 10).
 
-## EU Regulations
+### EU Regulations
 
 - **GDPR (General Data Protection Regulation):** Stringent rules on privacy, consent, and heavy fines for data breaches.
 - **NIS2 Directive:** Mandatory security measures for "Essential Entities" (energy, transport, health, digital infrastructure).
@@ -131,9 +131,9 @@ Don't reinvent the wheel. Use established blueprints.
 
 ---
 
-# Incident Response & Recovery
+## Incident Response & Recovery
 
-## Response: The Assumption of Breach
+### Response: The Assumption of Breach
 
 Assume you will be (or already are) breached.
 
@@ -142,7 +142,7 @@ Assume you will be (or already are) breached.
 - Logs leave the host as they are written: shipped, append-only.
 - Who may write to the log store? Assume nobody, then make it true.
 
-## Availability and Recovery
+### Availability and Recovery
 
 Availability is the goal an attacker can take away without reading anything.
 
@@ -154,7 +154,7 @@ When it is down anyway, two numbers decide what you built:
 - **Recovery Point Objective (RPO):** How much data may we lose? (How often to back up?)
 - **Recovery Time Objective (RTO):** How long may we be down? (How quick to restore?)
 
-## Resilience: The 3-2-1 Backup Rule
+### Resilience: The 3-2-1 Backup Rule
 
 - **3** copies of data.
 - **2** different media types (e.g., disk + tape/cloud).
@@ -164,9 +164,9 @@ When it is down anyway, two numbers decide what you built:
 
 ---
 
-# CTFs and Bug Bounties
+## CTFs and Bug Bounties
 
-## What is a CTF?
+### What is a CTF?
 
 Capture The Flag (CTF) competitions are cybersecurity exercises where participants solve challenges to find a hidden string of text, known as the "Flag".
 
@@ -175,7 +175,7 @@ Capture The Flag (CTF) competitions are cybersecurity exercises where participan
 - **Jeopardy style:** Challenges are categorized by topic and difficulty. Most common for beginners.
 - **Attack-Defense:** Teams defend their own server while attacking others. (Advanced)
 
-## Bug Bounties and Disclosure
+### Bug Bounties and Disclosure
 
 The "gig economy" of security: crowdsourced security testing where companies pay independent researchers to find and report vulnerabilities. You find it, you report it, they reproduce it, they pay.
 
@@ -187,7 +187,7 @@ The "gig economy" of security: crowdsourced security testing where companies pay
 - Give a deadline, then publish: 90 days is the norm.
 - Never sell it. A buyer who wants it kept quiet is the black market.
 
-## CRITICAL: The Rules of Engagement
+### CRITICAL: The Rules of Engagement
 
 The difference between hacking and crime is **SCOPE**.
 
@@ -198,7 +198,7 @@ The difference between hacking and crime is **SCOPE**.
   - "Do not perform DDoS"
   - "Do not access user data"
 
-## Legal Context: Europe and Iceland
+### Legal Context: Europe and Iceland
 
 **International:** The Budapest Convention is the foundational cybercrime treaty. Signed by the US, Iceland and EU members; harmonises "illegal access".
 
@@ -214,7 +214,7 @@ The difference between hacking and crime is **SCOPE**.
 
 ---
 
-# Modern Evolution: Zero Trust
+## Modern Evolution: Zero Trust
 
 **Zero Trust:** "Never trust, always verify."
 
@@ -225,10 +225,24 @@ The difference between hacking and crime is **SCOPE**.
 
 ---
 
-# Summary
+## Summary
 
 - **Mindset:** Defense is difficult; attackers only need one path.
 - **Risk:** Drive decisions based on cost vs. benefit.
 - **Design:** Least privilege, simplicity, open design.
 - **Architecture:** Layered defense (defense in depth).
 - **Resilience:** Plan for failure (response & recovery).
+
+
+## Further Studies (Q&A)
+**Q: What makes BeyondCorp trust a device, beyond just the user?**
+
+A: Each managed device gets a certificate tied to a Device Inventory database tracking its real-time state, OS version, patch level, encryption status. Trust isn't "authenticated or not," it's a tier computed from how well the device matches policy, checked per request alongside the user's identity.
+
+**Q: Which design principle does the proxy embody, and which does it violate?**
+
+A: It embodies Complete Mediation, every request is checked against policy, not just once at a VPN gate. It arguably violates Economy of Mechanism, replacing a simple perimeter with an Access Proxy, Device Inventory, and Trust Inferer working together is real added complexity, and complexity hides vulnerabilities.
+
+**Q: What new single point of failure does this create, and how does it affect incident response/recovery?**
+
+A: The central Access Proxy/Trust Inferer becomes the one thing every access decision depends on, compromise or outage there either locks everyone out (availability hit) or grants broad access (security hit), concentrating risk that used to be spread across many perimeter devices. For IR: if that system is what's compromised, responders lose the very tool they'd use to investigate and revoke access.

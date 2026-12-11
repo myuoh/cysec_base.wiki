@@ -2,6 +2,7 @@
 - [[Patch Management]]
 - [[Virtualization]]
 - [[Command Line]]
+- [[Operating Systems]]
 - [[Cryptography]]
 - [[OSINT OPSEC]]
 - [[Computer Networks (Part 1)]]

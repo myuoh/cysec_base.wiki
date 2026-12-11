@@ -1,25 +1,25 @@
 # Tools and Commands
 ## 1. Tools
 
-nmap 
+nmap - scan hosts/ports, detect services & versions
 
-curl 
+curl - send HTTP(S) requests from the command line
 
-smbclient 
+smbclient - connect to/list SMB/Windows file shares
 
-gobuster 
+gobuster - brute-force web directories/files/subdomains
 
-dirb 
+dirb - web content/directory brute-forcer
 
-exiftool 
+exiftool - read/edit file metadata (EXIF, author, GPS)
 
-find 
+find - search filesystem for files by name/type/time/perms
 
-grep 
+grep - search text for a pattern
 
-journalctl 
+journalctl - read systemd logs
 
-log 
+log - read macOS unified logs
 
 show 
 

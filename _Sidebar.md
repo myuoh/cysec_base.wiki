@@ -13,3 +13,5 @@
 - [[Phishing and AI]]
 - [[Threat Modelling]]
 - [[Summary]]
+- [[Terminology Glossary]]
+- [[Tools and Commands to Know for Final Exam]]

@@ -1,25 +1,25 @@
 # Tools and Commands
 ## 1. Tools
 
-nmap - scan hosts/ports, detect services & versions
+**nmap** - scan hosts/ports, detect services & versions
 
-curl - send HTTP(S) requests from the command line
+**curl** - send HTTP(S) requests from the command line
 
-smbclient - connect to/list SMB/Windows file shares
+**smbclient** - connect to/list SMB/Windows file shares
 
-gobuster - brute-force web directories/files/subdomains
+**gobuster** - brute-force web directories/files/subdomains
 
-dirb - web content/directory brute-forcer
+**dirb** - web content/directory brute-forcer
 
-exiftool - read/edit file metadata (EXIF, author, GPS)
+**exiftool** - read/edit file metadata (EXIF, author, GPS)
 
-find - search filesystem for files by name/type/time/perms
+**find** - search filesystem for files by name/type/time/perms
 
-grep - search text for a pattern
+**grep** - search text for a pattern
 
-journalctl - read systemd logs
+**journalctl** - read systemd logs
 
-log - read macOS unified logs
+**log** - read macOS unified logs
 
 show 
 
@@ -27,128 +27,120 @@ Get-WinEvent
 
 dmesg 
 
-sha256sum 
+**sha256sum** - Used to generate and verify SHA-256 (256-bit) checksums to confirm that a file hasn't been corrupted or altered
 
-sudo -l 
+**sudo -l** - Displays what a user may execute and check whether there are any binaries that can be run as root with no password
 
-chmod 
+**chmod** - Change permissions. Can be done using octal for example `chmod 755 <file>` and like this `chmod +x <file>` which explicitly adds execution permission for the owner.
 
-strings 
+**strings** - print the sequences of printable characters in files
 
-objdump 
+**objdump** - display information from object files
 
 checksec 
 
 ROPgadget 
 
-gdb 
+**gdb** - GNU debugger
 
 qemu-img 
 
 volatility 
 
-nc 
+**nc** - arbitrary TCP and UDP connections and listens
 
 ssh 
 
-scp 
+**scp** - Secure Copy Protocol, copy files from a remote server
 
-unzip 
+**unzip** - unzips a zip file
 
-chown 
+**chown** - Change file owner and group
 
 file 
 
 ## 2. Shell Commands
 
-ls 
+**ls** - List directory content
 
-cd 
+**cd** - Change Directory
 
-pwd 
+**pwd** - Returns the absolute path of current directory
 
-cat 
+**cat** - Concatenates file contents and prints them. Most often used with just a single file
 
-less 
+**less** - displays the content of a file in the terminal
 
-more 
+**more** - precursor to less, does the same thing
 
-head 
+**head** - displays the first bytes or lines of a file. use `-c x` for bytes and `-n x` for lines
 
-tail
+**tail** - displays the last bytes or lines of a file.
 
-grep 
+**grep** - print lines that pattern matches
 
-find 
+**find** - search for files in a directory hierarchy (`find . -name "index.html" -type f`)
 
-sort 
+**sort** - sort lines of text files
 
-uniq
+**uniq** - report or omit repeated lines
 
-cut 
+**cut** - remove sections from each line of files
 
-tr 
+**tr** - translate or delete characters (`tr '<old>' '<new>'` or `tr -d '<char2delete>'`
 
-sed 
+**sed** - stream editor for filtering and transforming text
 
-awk
+**awk** - pattern scanning and processing language
 
 xargs 
 
-which 
+**which** - shows the full path of (shell) commands
 
-id 
+**id** - prints real and effective user and group IDs
 
-whoami
+**whoami** - prints effective user name
 
-ps 
+**ps** - report a snapshot of the current process
 
-kill 
+**kill** - terminate a process
 
-top 
+**top** - display linux processes
 
-sudo
+**sudo** - execute command as root
 
-cp 
+**cp** - copy files and directories (`cp <file> <new_path>` for files, `cp -r <dir> <new_path>` for directories)
 
-mv 
+**mv** - move files and directories
 
-rm 
+**rm** - delete (`rm <file>` for files, `rm -r <dir>` for directories, careful with `rm -rf`, no turning back)
 
-mkdir
+**mkdir** - make directory
 
-touch 
+**touch** - create file
 
-chmod 
+**date** - print current date/time
 
-date 
+**history** - display command execution history
 
-history
+**man** - display manual for a command
 
-man 
+**echo** - echo to the terminal
 
-echo 
+**tee** - reads from standard input and write to standard output and files
 
-tee 
+**alias** - define or display aliases
 
-alias
+**jq** - Command-line JSON processor
 
-jq 
+\| - Pipe, used to "pipe" process output into another process (example: `printf "%s" "Hello World" | tr 'l' '_'` 
 
-file 
+\> - Pushes output into another file or process
 
-strings 
+\>\> - Appends output into another file or process
 
-dmesg
+\* 
 
-| 
+\? 
 
-> 
-
->> 
-
-* 
-
-? 
-
-~
+\~

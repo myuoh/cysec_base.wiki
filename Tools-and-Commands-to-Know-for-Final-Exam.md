@@ -19,13 +19,11 @@
 
 **journalctl** - read systemd logs
 
-**log** - read macOS unified logs
+**log show** - read macOS unified logs
 
-show 
+**Get-WinEvent** - read Windows event logs
 
-Get-WinEvent 
-
-dmesg 
+**dmesg** - show kernel ring buffer / boot & driver messages
 
 **sha256sum** - Used to generate and verify SHA-256 (256-bit) checksums to confirm that a file hasn't been corrupted or altered
 
@@ -37,9 +35,9 @@ dmesg
 
 **objdump** - display information from object files
 
-checksec 
+**checksec** - report a binary's exploit mitigations (ASLR/NX/canary/PIE)
 
-ROPgadget 
+**ROPgadget** - find ROP gadgets in a binary for exploit chains
 
 **gdb** - GNU debugger
 

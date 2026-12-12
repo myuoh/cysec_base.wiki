@@ -23,3 +23,5 @@
 ## DNSSEC
 
 **DNSSEC** — adds cryptographic signatures to DNS records to authenticate responses. Not universally deployed, so it does not reliably prevent DNS spoofing in practice.
+
+**Honeypot** - creating an intentionally vulnerable server to attract attackers. Detective control.

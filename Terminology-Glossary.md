@@ -1,27 +1,19 @@
-## Design Principles (Saltzer & Schroeder)
+## Virtualization
+- **Hypervisor/VMM:** mediator between VMs and physical hardware.
+- **Type 1 (bare-metal):** runs directly on hardware (ESXi, Hyper-V). **Type 2 (hosted):** runs as an app on a host OS (VirtualBox).
+- **Security by shared attack surface (ranked):** Physical machine → Type 1 → Type 2 → Containers → Emulation (Type 1 more secure than Type 2 — one bug in the small hypervisor reaches every VM vs. the host OS's bugs being the guests' bugs too).
+- **VM/Container Escape:** breaking out of guest isolation onto the host or another guest.
+- **Side channel:** isolation is logical, hardware (cache, branch predictor) is physically shared — a neighbor's secrets can be inferred with no crash or log entry.
+- **Snapshot:** "Restore is rollback, it doesn't repair" and "not a backup — shares the guest's corruption."
 
-- **Least Privilege** — give every subject/process only the access it needs, nothing more.
-- **Fail-Safe Defaults** — the default state is closed/deny; access must be explicitly granted.
-- **Economy of Mechanism** — keep the design/implementation as simple as possible; complexity breeds vulnerabilities.
-- **Complete Mediation** — every access to every object is checked, every time — never cached, never assumed.
-- **Open Design** — security should not depend on secrecy of the mechanism, only secrecy of keys/credentials.
-- **Psychological Acceptability** — a control nobody can follow is not a control.
-
-## Defense in Depth: Layers
-
-- **Physical** — premises/hardware (locks, rogue devices, wiretapping) — e.g. Networks I physical attacks.
-- **Host** — single machine: OS, users, SUID/sudo, kernel boundary — e.g. SUID privilege escalation, patching, `auditd`/`journald`.
-- **Network** — traffic between machines: switches, firewalls, protocols — e.g. MAC flooding, ARP poisoning, NAT-not-a-firewall, BGP hijack, TLS inspection, BeyondCorp.
-- **Application** — software logic/input handling — e.g. SQLi, XSS, CSRF, IDOR, insecure deserialization, buffer overflow/ret2win, prompt injection.
-- **Data** — info itself, at rest/in transit — e.g. encryption, password hashing, key management (Cryptography lecture).
-- **Administrative** — people/policy/process — e.g. phishing training, incident response, patch ownership, OSINT/OPSEC.
-
-## 3-2-1 Backup Rule
-
-**3-2-1** — 3 copies of data, on 2 different media types, with 1 copy offsite/offline.
-
-## DNSSEC
-
-**DNSSEC** — adds cryptographic signatures to DNS records to authenticate responses. Not universally deployed, so it does not reliably prevent DNS spoofing in practice.
-
-**Honeypot** - creating an intentionally vulnerable server to attract attackers. Detective control.
+## Command Line
+- **Pipe (`|`):** connects stdout of one command to stdin of the next.
+- **Globs vs Regex:** shell expands globs *before* running (unquoted); tools read regex *while* running (quoted) — same `*`/`?` symbols, different languages.
+- **BRE vs ERE:** GNU Basic regex needs escaped grouping/alternation `\(x\|y\)`; Extended regex uses `(x|y)` directly (`grep -E`).
+- **Unquoted Variable Expansion:** `rm $filename` + malicious input `file.txt; rm -rf /` → word-splitting turns one argument into several; fix: `rm -- "$filename"`.
+- **Curl | Bash anti-pattern:** executing remote code blindly; fix: download, read, then (maybe) execute.
+- **History File Leaks:** secrets typed in flags (`mysql -pSecret123`) are stored in plaintext in `.bash_history`.
+- **$PATH Hijacking:** adding `.` (current directory) to PATH lets an attacker's file named `ls` run instead of the real command.
+- **chmod 777 trap:** granting RWX to Everyone lets any hacked process overwrite your scripts.
+- **Wildcard Injection:** a file named `-rf` makes `rm *` expand to `rm file1 -rf`, forcing a recursive delete.
+- **PowerShell Obfuscation:** Base64-encoded commands (`-EncodedCommand`) bypass text-based malware scanners.

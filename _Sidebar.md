@@ -9,6 +9,7 @@
 - [[Computer Networks (Part 2)]]
 - [[Web Security]]
 - [[AI Security]]
+- [[Binary Exploitation]]
 - [[Principles of Defense]]
 - [[Phishing and AI]]
 - [[Threat Modelling]]

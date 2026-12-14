@@ -68,3 +68,33 @@
 * Description: Concise, practitioner-focused "cheat sheets" on specific security topics (password storage, cryptographic storage, session management, etc.), maintained by OWASP.
 
 * Relevance: Practical, example-driven supplement to the Cryptography lecture's salt/pepper/nonce and MAC-vs-signature material.
+
+## OSINT & OPSEC
+
+### OSINT Framework
+
+* URL: https://osintframework.com/
+
+* Description: A free, browsable directory tree of open-source intelligence tools and techniques, organized by category (social media, domain/DNS, metadata, dark web, etc.), maintained by Justin Nordine.
+
+* Relevance: A practical companion to the OSINT lecture's DNS-record, metadata, and Certificate Transparency techniques — lets you explore the much larger toolset those techniques belong to.
+
+### Web Security
+
+##OWASP Top 10
+
+* URL: https://owasp.org/Top10/
+
+* Description: The industry-standard, periodically updated list of the most critical web application security risks (e.g. Broken Access Control, Injection, Security Misconfiguration).
+
+* Relevance: Direct industry counterpart to the Web Security lecture's vulnerability list (SQLi, XSS, IDOR, Path Traversal).
+
+
+## PortSwigger Web Security Academy
+
+* URL: https://portswigger.net/web-security
+
+* Description: A free, continuously updated training platform from the makers of Burp Suite, with written material and live, legally-hackable labs covering nearly every web vulnerability class.
+
+* Relevance: Hands-on practice environment for the exact vulnerability classes taught in the Web Security lecture (SQLi, IDOR, SSRF, deserialization, etc.).
+

@@ -1,4 +1,4 @@
-## Risk, Security Principles & Frameworks
+## 1. Risk, Security Principles & Frameworks
 
 ### NIST Cybersecurity Framework (CSF) 2.0
 
@@ -16,7 +16,7 @@
 
 * Relevance: Backs up the course's password-hashing (salt/pepper/slow-hash) and passkey/MFA material with the authoritative government standard.
 
-## Virtualization & Containers
+## 2. Virtualization & Containers
 
 ### CIS Docker Benchmark
 
@@ -34,7 +34,7 @@
 
 * Relevance: Extends the AI Security lecture's prompt-injection/jailbreaking material into a structured, continuously-updated threat catalogue.
 
-## Command Line & Operating Systems
+## 3. Command Line & Operating Systems
 
 ### GTFOBins
 
@@ -52,7 +52,7 @@
 
 * Relevance: Gives a structured vocabulary (reconnaissance, execution, privilege escalation, lateral movement, exfiltration) that maps onto almost every attack discussed across the course.
 
-## Cryptography
+## 4. Cryptography
 
 ### NIST SP 800-63B-4 — Digital Identity Guidelines
 
@@ -61,7 +61,7 @@
 * Same as in Risk, Security and Frameworks chapter
 
 
-## OWASP Cheat Sheet Series — authentication & cryptographic storage
+### OWASP Cheat Sheet Series — authentication & cryptographic storage
 
 * URL: https://cheatsheetseries.owasp.org/
 
@@ -69,7 +69,7 @@
 
 * Relevance: Practical, example-driven supplement to the Cryptography lecture's salt/pepper/nonce and MAC-vs-signature material.
 
-## OSINT & OPSEC
+## 5. OSINT & OPSEC
 
 ### OSINT Framework
 
@@ -79,36 +79,7 @@
 
 * Relevance: A practical companion to the OSINT lecture's DNS-record, metadata, and Certificate Transparency techniques — lets you explore the much larger toolset those techniques belong to.
 
-### Web Security
-
-## OWASP Top 10
-
-* URL: https://owasp.org/Top10/
-
-* Description: The industry-standard, periodically updated list of the most critical web application security risks (e.g. Broken Access Control, Injection, Security Misconfiguration).
-
-* Relevance: Direct industry counterpart to the Web Security lecture's vulnerability list (SQLi, XSS, IDOR, Path Traversal).
-
-
-## PortSwigger Web Security Academy
-
-* URL: https://portswigger.net/web-security
-
-* Description: A free, continuously updated training platform from the makers of Burp Suite, with written material and live, legally-hackable labs covering nearly every web vulnerability class.
-
-* Relevance: Hands-on practice environment for the exact vulnerability classes taught in the Web Security lecture (SQLi, IDOR, SSRF, deserialization, etc.).
-
-## OSINT & OPSEC
-
-### OSINT Framework
-
-* URL: https://osintframework.com/
-
-* Description: A free, browsable directory tree of open-source intelligence tools and techniques, organized by category (social media, domain/DNS, metadata, dark web, etc.), maintained by Justin Nordine.
-
-* Relevance: A practical companion to the OSINT lecture's DNS-record, metadata, and Certificate Transparency techniques — lets you explore the much larger toolset those techniques belong to.
-
-## Web Security
+## 6. Web Security
 
 ### OWASP Top 10
 
@@ -127,6 +98,7 @@
 
 * Relevance: Hands-on practice environment for the exact vulnerability classes taught in the Web Security lecture (SQLi, IDOR, SSRF, deserialization, etc.).
 
+
 ### OWASP Threat Dragon
 
 * URL: https://owasp.org/www-project-threat-dragon/
@@ -134,7 +106,7 @@
 * Description: A free, open-source threat-modelling tool for drawing data-flow diagrams and systematically listing threats (e.g. via STRIDE) against each element.
 * Relevance: A practical tool for applying the Threat Modelling lecture's Asset/Threat/Adversary/Control framework and STRIDE checklist to a real system diagram.
 
-## AI Security, AI Agents & Phishing
+## 7. AI Security, AI Agents & Phishing
 
 ### OWASP Top 10 for Large Language Model Applications
 
@@ -159,7 +131,7 @@
 * Relevance: Grounds the Phishing lecture's "most phishing attacks end up in failure" and social-engineering material in large-scale, real incident statistics.
 
 
-## Anti-Phishing Working Group (APWG) — Phishing Activity Trends Reports
+### Anti-Phishing Working Group (APWG) — Phishing Activity Trends Reports
 
 * URL: https://apwg.org/trendsreports/
 
@@ -167,7 +139,7 @@
 
 * Relevance: Primary-source data behind the Phishing lecture's discussion of reference-based phishing detection and how quickly phishing sites are taken down once reported.
 
-## Binary Exploitation
+## 8. Binary Exploitation
 
 ### ROP Emporium
 
@@ -186,7 +158,7 @@
 
 * Relevance: A broader, structured practice environment covering the same memory-corruption and exploitation fundamentals taught in the Binary Exploitation lecture.
 
-## Vulnerability Databases
+## 9. Vulnerability Databases
 
 ### National Vulnerability Database (NVD)
 

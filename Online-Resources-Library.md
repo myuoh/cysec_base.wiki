@@ -15,3 +15,40 @@
 * Description: Official US federal guidance on authenticator (password, MFA, passkey) security requirements and best practices.
 
 * Relevance: Backs up the course's password-hashing (salt/pepper/slow-hash) and passkey/MFA material with the authoritative government standard.
+
+## Virtualization & Containers
+
+### CIS Docker Benchmark
+
+* URL: https://www.cisecurity.org/benchmark/docker
+
+* Description: Community-consensus secure configuration guidelines for Docker hosts, daemons, and container images.
+
+* Relevance: Concrete, practical companion to the Virtualization lecture's "secure image/template management" and "hypervisor/host hardening" mitigations.
+
+### MITRE ATLAS (Adversarial Threat Landscape for AI Systems)
+
+* URL: https://atlas.mitre.org/
+
+* Description: A living knowledge base of real-world adversary tactics and techniques specifically targeting AI/ML systems, modeled on MITRE ATT&CK.
+
+* Relevance: Extends the AI Security lecture's prompt-injection/jailbreaking material into a structured, continuously-updated threat catalogue.
+
+## Command Line & Operating Systems
+
+### GTFOBins
+
+* URL: https://gtfobins.github.io/
+
+* Description: A curated, searchable catalogue of standard Unix binaries that can be abused to bypass local security restrictions (e.g. escape a restricted shell, escalate privileges via SUID/sudo misconfiguration).
+
+* Relevance: Directly extends the OS lecture's SUID privilege-escalation and sudo -l material — shows exactly which "everyday" binaries turn an overlooked permission into a root shell.
+
+### MITRE ATT&CK
+
+* URL: https://attack.mitre.org/
+
+* Description: A globally-used knowledge base of adversary tactics and techniques observed in real-world intrusions, organized by attack-lifecycle stage.
+
+* Relevance: Gives a structured vocabulary (reconnaissance, execution, privilege escalation, lateral movement, exfiltration) that maps onto almost every attack discussed across the course.
+

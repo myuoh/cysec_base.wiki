@@ -52,3 +52,19 @@
 
 * Relevance: Gives a structured vocabulary (reconnaissance, execution, privilege escalation, lateral movement, exfiltration) that maps onto almost every attack discussed across the course.
 
+## Cryptography
+
+### NIST SP 800-63B-4 — Digital Identity Guidelines
+
+* URL: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
+
+* Same as in Risk, Security and Frameworks chapter
+
+
+## OWASP Cheat Sheet Series — authentication & cryptographic storage
+
+* URL: https://cheatsheetseries.owasp.org/
+
+* Description: Concise, practitioner-focused "cheat sheets" on specific security topics (password storage, cryptographic storage, session management, etc.), maintained by OWASP.
+
+* Relevance: Practical, example-driven supplement to the Cryptography lecture's salt/pepper/nonce and MAC-vs-signature material.

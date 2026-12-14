@@ -133,69 +133,24 @@ Most real-world failures come from how cryptography is built and operated, not f
 
 ### Layer 2
 
-Vulnerability
 
-Attack
-
-Fix
-
-**ARP poisoning (MITM)**
-
-Unsolicited ARP replies ("I am the router/victim"); traffic flows through the attacker, who reads or modifies it
-
-Dynamic ARP inspection; static ARP entries on key hosts
-
-**MAC flooding**
-
-Thousands of fake MAC addresses per second fill the switch table; it fails open and broadcasts to every port
-
-Port security (cap MACs learned per port)
-
-**Rogue access point**
-
-Answers clients' probe requests ("Are you Starbucks-Guest?"); clients join it, and the attacker captures packets, spoofs DNS, or shows a fake captive portal to harvest credentials
-
-Verify networks; use encrypted traffic (TLS/VPN)
-
-**Deauthentication / jamming**
-
-Spoofed deauth management frames disconnect clients, for disruption or to force a reconnect and capture the handshake for offline cracking
-
-Protected management frames; strong passphrases
-
-**Rogue device on a wall port**
-
-A device plugged in is automatically inside the network
-
-802.1X (device must authenticate first)
-
-**BadUSB**
-
-A USB drive masquerades as a keyboard (HID); the OS trusts keystrokes and runs scripts instantly
-
-Disable the port or only use trusted cables/devices
+| Vulnerability | Attack | Fix |
+|---|---|---|
+| **ARP poisoning (MITM)** | Unsolicited ARP replies ("I am the router/victim"); traffic flows through the attacker, who reads or modifies it | Dynamic ARP inspection; static ARP entries on key hosts |
+| **MAC flooding** | Thousands of fake MAC addresses per second fill the switch table; it fails open and broadcasts to every port | Port security (cap MACs learned per port) |
+| **Rogue access point** | Answers clients' probe requests ("Are you Starbucks-Guest?"); clients join it, and the attacker captures packets, spoofs DNS, or shows a fake captive portal to harvest credentials | Verify networks; use encrypted traffic (TLS/VPN) |
+| **Deauthentication / jamming** | Spoofed deauth management frames disconnect clients, for disruption or to force a reconnect and capture the handshake for offline cracking | Protected management frames; strong passphrases |
+| **Rogue device on a wall port** | A device plugged in is automatically inside the network | 802.1X (device must authenticate first) |
+| **BadUSB** | A USB drive masquerades as a keyboard (HID); the OS trusts keystrokes and runs scripts instantly | Disable the port or only use trusted cables/devices |
 
 **Bluetooth:** each attack is an implementation bug, but the design is why they keep happening.
 
-Principle violated
-
-Bluetooth reality
-
-Economy of Mechanism
-
-Two stacks (Classic, LE) + dozens of profiles = bigger attack surface
-
-Complete Mediation
-
-A pairing outlives the session; one trust decision is permanent
-
-Fail-Safe Defaults
-
-Security is negotiated, not required; "Just Works" is a mode, not a bug
-
-Least Privilege
-
-Trust is per device, not per capability; a paired speaker can claim to be a keyboard
+| Principle violated | Bluetooth reality |
+|---|---|
+| Economy of Mechanism | Two stacks (Classic, LE) + dozens of profiles = bigger attack surface |
+| Complete Mediation | A pairing outlives the session; one trust decision is permanent |
+| Fail-Safe Defaults | Security is negotiated, not required; "Just Works" is a mode, not a bug |
+| Least Privilege | Trust is per device, not per capability; a paired speaker can claim to be a keyboard |
 
 To look up: **BlueBorne, BleedingTooth, BIAS, KNOB**.
 

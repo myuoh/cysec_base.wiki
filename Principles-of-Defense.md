@@ -225,7 +225,7 @@ The difference between hacking and crime is **SCOPE**.
 
 ---
 
-## 8. Summary
+## Summary
 
 - **Mindset:** Defense is difficult; attackers only need one path.
 - **Risk:** Drive decisions based on cost vs. benefit.
@@ -234,7 +234,7 @@ The difference between hacking and crime is **SCOPE**.
 - **Resilience:** Plan for failure (response & recovery).
 
 
-## 9. Further Studies (Q&A)
+## Further Studies (Q&A)
 **Q: What makes BeyondCorp trust a device, beyond just the user?**
 
 A: Each managed device gets a certificate tied to a Device Inventory database tracking its real-time state, OS version, patch level, encryption status. Trust isn't "authenticated or not," it's a tier computed from how well the device matches policy, checked per request alongside the user's identity.

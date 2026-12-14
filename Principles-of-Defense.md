@@ -1,4 +1,4 @@
-## Economics of Defense
+## 1. Economics of Defense
 
 ### The Asymmetry of Cyber Warfare
 
@@ -43,7 +43,7 @@ Mitigation is not the only option when facing a risk:
 
 ---
 
-## Design Principles and Defense in Depth
+## 2. Design Principles and Defense in Depth
 
 ### Core Design Principles
 
@@ -95,7 +95,7 @@ The question: if the database leaks tonight, what does it cost you?
 
 ---
 
-## Standards, Frameworks, Checklists
+## 3. Standards, Frameworks, Checklists
 
 ### Checklists
 
@@ -131,7 +131,7 @@ Don't reinvent the wheel. Use established blueprints.
 
 ---
 
-## Incident Response & Recovery
+## 4. Incident Response & Recovery
 
 ### Response: The Assumption of Breach
 
@@ -164,7 +164,7 @@ When it is down anyway, two numbers decide what you built:
 
 ---
 
-## CTFs and Bug Bounties
+## 5. CTFs and Bug Bounties
 
 ### What is a CTF?
 
@@ -214,7 +214,7 @@ The difference between hacking and crime is **SCOPE**.
 
 ---
 
-## Modern Evolution: Zero Trust
+## 6. Modern Evolution: Zero Trust
 
 **Zero Trust:** "Never trust, always verify."
 
@@ -225,7 +225,7 @@ The difference between hacking and crime is **SCOPE**.
 
 ---
 
-## Summary
+## 8. Summary
 
 - **Mindset:** Defense is difficult; attackers only need one path.
 - **Risk:** Drive decisions based on cost vs. benefit.
@@ -234,7 +234,7 @@ The difference between hacking and crime is **SCOPE**.
 - **Resilience:** Plan for failure (response & recovery).
 
 
-## Further Studies (Q&A)
+## 9. Further Studies (Q&A)
 **Q: What makes BeyondCorp trust a device, beyond just the user?**
 
 A: Each managed device gets a certificate tied to a Device Inventory database tracking its real-time state, OS version, patch level, encryption status. Trust isn't "authenticated or not," it's a tier computed from how well the device matches policy, checked per request alongside the user's identity.

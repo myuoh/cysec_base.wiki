@@ -40,3 +40,12 @@ A tool built for legitimate security testing (an AI pentest agent) is simultaneo
 ## 5. AI or UI?
 - Core argument: a lookup table isn't intelligent, and neither is a natural-language interface on its own, but a natural-language interface does make using computers easier.
 - Example: the process flow for mortgage authorization at a small bank — framing the question of whether an "AI agent" automating such a workflow is genuinely reasoning about the decision, or just providing a more convenient interface over an otherwise fixed, rule-based process.
+
+## Further Studies (Q&A)
+- Could just downloading and running something like ARTEX "out of curiosity" get you in legal trouble, even if you never attack a real target?
+
+- No, but scanning/attacking something you don't own without authorization is illegal, regardless of intent. Also: many clones are likely backdoored, so just running one could compromise your own machine.
+
+
+- Is an AI pentest agent actually doing something new, or is it just Nmap/Metasploit with a chatbot on top?
+- No, Worker Agents call the same tools(nmap, scanners). The Planner Agent just chains those calls from a plain-language goal instead of a human deciding each step. Lowers the barrier, doesn't add a new technique.

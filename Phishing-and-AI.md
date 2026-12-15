@@ -192,3 +192,13 @@ This demonstrates that visual phishing detection depends not only on what is cap
 - adversarial examples can be transferred between different ML models
 - high detection accuracy doesn't necessarily mean high robustness
 - successful phishing attacks must deceive humans, not just automated detection systems
+
+## Further Studies (Q&A)
+
+ - Reference-based detectors flag "no match" as benign. How do real anti-phishing systems close that gap with other signals (URL reputation, domain age, certs)?
+
+ - Real anti-phishing systems don't rely on logo-matching alone, they layer in domain/URL reputation, certificate transparency and cert age, DOM/HTML structural similarity (not just the logo image), hosting infrastructure reputation, and behavioral signals like suspicious redirect chains or credential-harvesting form patterns. A site can get flagged even with zero brand match if enough of these other signals trip.
+
+LogoMorph defeats detection with minimal, diffusion-generated logo changes. Can adversarially-robust classifiers realistically keep up, or does the arms race favor the attacker?
+
+- The arms race generally favors the attacker: defenders have to anticipate unknown future perturbations, while an attacker only needs one working evasion. Adversarial training helps against known attack patterns but doesn't generalize well to novel generative techniques (like diffusion-based logo tweaks). Shifting detection away from pure visual matching toward the multi-signal approach above is more durable than trying to out-robust the classifier itself.

@@ -293,3 +293,11 @@ Windows has no native *in-console* editor installed by default.
 **PowerShell Obfuscation** - Attackers hide malicious code using Base64 to bypass text scanners.
 `powershell.exe -EncodedCommand ZWNobyAiaGFja2VkIg==`
 
+## Further Studies (Q&A)
+- **Preventing wildcard injection (the rm * attack):** use -- to end option parsing before wildcards (rm -- *), or prefix with a path (rm -- ./*) so a filename like -rf can't be read as a flag. Also: check directory contents before running wildcard commands on untrusted/shared folders.
+
+- **The "Curl | Bash" problem — a real example:** in late March 2024, a backdoor was implanted in popular Linux distributions using XZ Utils (CVE-2024-3094), which could potentially have become the biggest-ever attack on the Linux ecosystem, a malicious maintainer inserted the backdoor into the build scripts of a widely-distributed compression library over a period of years. If you must install via curl | bash: download the script first (don't pipe directly), read it before running, verify its checksum/signature against the publisher's official value, and run it in a disposable VM/container first if you're unsure. 
+[kaspersky](https://www.kaspersky.com/blog/supply-chain-attacks-in-2024/52965/))
+
+- **Why sudo is safer than root login, and audit trails:** sudo requires re-authenticating per command and can be scoped to specific commands per user, root login grants everything with no granularity. sudo writes each invocation to the system log (user, command, timestamp), creating an audit trail that attributes actions to the specific account that ran them, something a shared root login can't do.
+

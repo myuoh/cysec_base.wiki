@@ -1,4 +1,4 @@
-# L13 – AI Agents: "So AI Will Save Us?" (Lecture Notes)
+# AI Agents: "So AI Will Save Us?" 
 
 
 ## 1. AI Whistlestop Tour

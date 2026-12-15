@@ -11,6 +11,7 @@
 - [[AI Security]]
 - [[Binary Exploitation]]
 - [[Principles of Defense]]
+- [[AI Agents]]
 - [[Phishing and AI]]
 - [[Threat Modelling]]
 - [[Summary]]

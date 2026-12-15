@@ -414,3 +414,38 @@ uid=0(root) gid=0(root) groups=0(root)
 **Reading an entry** \
 `30 3 * * * root /usr/local/bin/backups.sh` \
 *minute, hour, day, month, weekday (\* + every) - 03:30 as* ***root*** *A root job runs root's code - a script others can write is a way in.
+
+## Further Studies (Q&A)
+ - A group needs to search /var/log as root, so the administrator grants %students ALL=(root) NOPASSWD: /usr/bin/find
+   - What does that give a member beyond the job?
+   - What would you grant instead?
+   - Does the job need sudo at all?
+
+ - **sudo/SUID scenario**
+ - **Granting %students ALL=(root) NOPASSWD:** /usr/bin/find gives more than "search /var/log", find has an -exec flag that runs arbitrary commands as root (find / -exec /bin/bash \;), so this is effectively unrestricted root with no password, no audit prompt. Better: grant read access directly (e.g. group ownership + chmod on /var/log, or a restricted sudo rule like /usr/bin/find /var/log -type f), or decide the job doesn't need sudo at all, a group readable via file permissions needs no privilege escalation.
+
+ - Which mitigation means exist to avoid the problem
+of SUID opening the system up for privilege
+escalation attacks?
+
+ - **SUID mitigation:** avoid SUID where possible (use capabilities like cap_net_bind_service instead of full root); audit SUID binaries regularly (find / -perm -4000); keep SUID binaries patched since a buffer overflow in one is a root exploit; use mandatory access control (AppArmor/SELinux) to constrain what a SUID binary can do even if compromised.
+
+ - DMA (Direct Memory Access) Attacks: a bus master reads and writes physical memory with the kernel not in the path. Thunderspy (2020) used this over Thunderbolt on an affected laptop, locked and encrypted.
+   - How does the attack work?
+   - Why do neither accounts, permissions, or encryption stop it?
+   - And what does stop it, short of replacing the machine?
+   - Run Spycheck on your own laptop: is it affected, and now what?
+
+ - **DMA attacks / Thunderspy**
+
+ - **How it works:** the attacker connects a Thunderbolt-based DMA attack device running PCILeech to the targeted PC, and uses it to load a kernel module that bypasses the Windows login screen, a bad actor unscrews the backplate to reprogram the Thunderbolt controller's firmware directly. 
+[securityweek](https://www.securityweek.com/thunderspy-more-thunderbolt-flaws-expose-millions-computers-attacks)
+[kensington](https://www.kensington.com/en-nz/news-index-blogs-press-center/docking-connectivity-blog/understanding-the-thunderspy-exploit-how-to-protect-your-thunderbolt-port/)
+
+ - **Why accounts/permissions/encryption don't stop it:** DMA lets the attached device read/write physical memory directly, bypassing the CPU and OS entirely, it works even if you follow best security practices, lock or suspend the computer, use Secure Boot, and strong account passwords, because none of those controls sit in the DMA path.  [darkreading](https://www.darkreading.com/endpoint/thunderbolt-vulnerabilities-could-threaten-millions-of-pcs)
+
+ - **What does stop it:** Kernel DMA protection relies on the IOMMU to block external peripherals from starting and performing DMA unless an authorized user is signed in and the screen is unlocked, but it's only available on a limited number of systems shipping since 2019; all systems released 2011–2019, and newer ones without it, remain fully vulnerable forever. Short of a newer machine with this hardware feature, there's no software fix. 
+[microsoft](https://www.microsoft.com/en-us/security/blog/?p=91094)
+[thunderspy](https://thunderspy.io/ts2.html)
+
+ - **Spycheck**: run it from thunderspy.io against your own laptop to see if it's affected, if it is, the only real mitigations are enabling Kernel DMA Protection (if supported) and never leaving the machine unattended with physical access to the port.

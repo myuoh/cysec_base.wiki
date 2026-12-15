@@ -78,3 +78,14 @@ Virtualization adds isolation, but it also adds a new layer of software that has
 - Track the VM inventory, remove unused VMs, and log all management actions.
 - Apply the CPU microcode and side-channel mitigations, accepting the performance cost where needed.
 
+## Further Studies (Q&A)
+
+- **Side channels and shared hardware**
+Meltdown breaks user/kernel isolation: speculative execution reads privileged kernel memory before the permission check lands, and the result leaks via a cache-timing side channel. Spectre is broader - it tricks any process into speculatively touching secret data, leaked the same way, and is harder to patch since it abuses speculation itself rather than one bypass. Downfall is newer (2023): a memory optimization feature in Intel chips - the "gather" instruction — leaks data during speculative execution, via a buffer shared across sibling CPU threads, letting one process read another's data (AES keys included) on the same physical core. All three defeat VM isolation the same way: the hypervisor isolates VMs in software, but these leaks happen in shared CPU hardware state underneath that layer. 
+[techtarget](https://www.techtarget.com/cybersecurity/news/366547448/Google-unveils-Downfall-attacks-vulnerability-in-Intel-chips?amp=1)
+[techrepublic](https://www.techrepublic.com/es/article/intel-downfall-bug/)
+
+ - **Can you trust a container image?**
+An image can be poisoned before you ever pull it: a malicious/typosquatted public image, a compromised upstream base image, or a tampered build pipeline. Provenance proves how it was built, not whether the inputs were already bad. Signatures stop tampering after signing, not before. Pinning to a digest locks in whatever you already approved — good or bad. Scanning catches known CVEs/malware signatures, not zero-days or custom backdoors. None of the four catch runtime misconfiguration (excess privileges, mounted host paths) — that's separate hardening (CIS Docker Benchmark territory).
+
+
